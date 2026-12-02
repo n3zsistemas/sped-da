@@ -66,7 +66,9 @@ class Danfe extends DaCommon
      *
      * @var boolean
      */
-    public $exibirNumeroPedidoCompra = false;
+    // Customizacao N3Z: por padrao imprime o numero do pedido de compra (tag xPed) junto a
+    // descricao do produto no DANFE. Pode ser desligado pelo consumidor (definir exibirNumeroPedidoCompra = false).
+    public $exibirNumeroPedidoCompra = true;
     /**
      * Parâmetro do controle se deve concatenar automaticamente informações complementares
      * na descrição do produto, como por exemplo, informações sobre impostos.
