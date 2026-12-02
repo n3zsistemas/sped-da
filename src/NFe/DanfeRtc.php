@@ -498,6 +498,14 @@ class DanfeRtc extends Danfe
         // O modelo da NT não tem a coluna do código, que o MOC (Anexo II, 3.1.7) não deixa suprimir:
         // vai no início da descrição, que quebra em linhas sem encolher a fonte.
         $nome = $codigo === '' ? $nome : $codigo . ' - ' . $nome;
+        // Customizacao N3Z: imprime o numero do pedido de compra (tag xPed) junto a descricao
+        // do produto (mesma regra da DANFE classica; controlado por exibirNumeroPedidoCompra).
+        if ($this->exibirNumeroPedidoCompra && $prod) {
+            $xPed = $this->getTagValue($prod, 'xPed');
+            if ($xPed !== '') {
+                $nome .= ' (PEDIDO ' . $xPed . ')';
+            }
+        }
         $info = $this->getTagValue($det, 'infAdProd');
         // O textBox sem $force avança uma linha por tamanho da fonte (fontSize, em mm): as alturas
         // saem da fonte usada, não de um valor fixo. A 1ª linha do nome ocupa a linha da grade ($lh).
